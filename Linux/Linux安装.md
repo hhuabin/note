@@ -65,7 +65,7 @@ ip route
 
 
 
-# Xshell
+# `Xshell`
 
 [Xshell、Xftp个人版下载](https://www.xshell.com/zh/free-for-home-school/ "Xshell个人版" )
 
@@ -96,7 +96,7 @@ ip route
 
 
 
-# Linux `/` 目录结构
+# `Linux` `/` 目录结构
 
 ```mermaid
 graph TB

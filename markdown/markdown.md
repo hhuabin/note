@@ -1,4 +1,4 @@
-# markdown 语法
+# `markdown` 语法
 
 # 1. 标题
 
@@ -270,11 +270,11 @@ ___
 
 
 
-# 15. 标题编号custom-id {#custom-id}
+# 15. 标题编号 custom-id {#custom-id}
 
 **标题编号仅限英文**
 
-也可以使用 html 定义标题
+也可以使用 `html` 定义标题
 
 `<h1 id="custom-id">custom-id</h1>`
 
@@ -322,7 +322,7 @@ markdown使用LaTeX语法来编写数学公式。下面是一些常用的数学�
 
 
 
-# 17. Emoji表情
+# 17. `Emoji` 表情
 
 语法：` :**: `
 
@@ -346,9 +346,9 @@ markdown使用LaTeX语法来编写数学公式。下面是一些常用的数学�
 
 # 18. 流程图
 
-## mermaid 基本流程图绘制
+## 18.1 `mermaid` 基本流程图绘制
 
-````
+````tex
 ```mermaid
 graph 方向
 内容 ……
@@ -431,10 +431,80 @@ graph 方向
 
 
 
+## 18.2 `UML` 时序图样例
 
-## flow标准流程图源码格式：
+````tex
+```mermaid
+sequenceDiagram
+内容 ……
+```
+````
 
-(right)：横向
+```mermaid
+sequenceDiagram
+	actor A as 对象A
+	participant B as 对象B
+
+    A->>B: 对象B你好吗?（请求）
+    Note right of B: 对象B的描述
+    Note left of A: 对象A的描述(提示)
+    B-->>A: 我很好(响应)
+    A->>B: 你真的好吗？
+```
+
+1.   基础结构与参与者
+
+     代码块以 `sequenceDiagram` 开头。参与者（Participant）可以显式声明，也可以用 `actor` 来显示人形图标，用 `as` 起别名
+
+     ```tex
+     sequenceDiagram
+         participant A as 客户端
+         actor B as 用户
+         A->>B: 发起请求
+     ```
+
+     | 语法          | 含义                     |
+     | :------------ | :----------------------- |
+     | `actor`       | 人头图标，表示人形参与者 |
+     | `participant` | 普通方框，表示一般参与者 |
+     |               |                          |
+     |               |                          |
+
+2.   常用消息箭头
+
+     | 语法           | 含义                             |
+     | :------------- | :------------------------------- |
+     | `A->>B: 消息`  | 实线箭头，通常表示请求或同步调用 |
+     | `A-->>B: 消息` | 虚线箭头，通常表示响应或返回     |
+     | `A-)B: 消息`   | 实线开放箭头，表示异步消息       |
+     | `A-xB: 消息`   | 实线带叉，通常表示消息丢失或超时 |
+
+3.   逻辑控制块
+
+     | 语法                   | 含义                           |
+     | :--------------------- | :----------------------------- |
+     | `alt` / `else` / `end` | 条件分支，相当于 if/else       |
+     | `opt` / `end`          | 可选分支，相当于 if，没有 else |
+     | `loop` / `end`         | 循环，用于重复执行的操作       |
+     | `par` / `and` / `end`  | 并行，表示多个操作同时发生     |
+
+4.   注释与激活
+
+     | 语法                          | 含义                             |
+     | :---------------------------- | :------------------------------- |
+     | `Note right of A: 文本`       | 在参与者 A 右侧添加注释          |
+     | `Note left of A: 文本`        | 在参与者 A 左侧添加注释          |
+     | `Note over A,B: 文本`         | 在参与者 A 和 B 上方横跨添加注释 |
+     | `activate A` / `deactivate A` | 手动激活/取消激活 A 的生命线     |
+     | `A->>+B: 消息`                | 箭头目标后加 `+`，表示激活 B     |
+     | `B-->>-A: 消息`               | 箭头目标后加 `-`，表示取消激活 B |
+
+
+
+
+## 18.3 `flow` 标准流程图源码格式：
+
+>   `github` 不支持显示该格式
 
 ```flow
 st=>start: 开始框
@@ -449,32 +519,4 @@ st(right)->op->cond
 cond(yes)->cond2(no, bottom)->io->e
 cond(no)->sub1(right)->op
 ```
-
-## sequence UML时序图源码样例：
-
-```sequence
-对象A->对象B: 对象B你好吗?（请求）
-Note right of 对象B: 对象B的描述
-Note left of 对象A: 对象A的描述(提示)
-对象B-->对象A: 我很好(响应)
-对象A->对象B: 你真的好吗？
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
