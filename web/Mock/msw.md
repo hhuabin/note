@@ -44,7 +44,7 @@
      }
      ```
 
-     ```typescript
+     ```tsx
      // main.tsx
      import { enableMocking } from '@/mocks/browser.ts'
      
