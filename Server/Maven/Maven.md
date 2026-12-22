@@ -14,7 +14,18 @@
 
 1. 下载 `Maven` 解压
 
-2. 在`/conf/settings.xml`下修改，仓库存储地址，阿里云镜像等3处
+2. 配置环境变量
+
+   新建系统变量：`MAVEN_HOME`，值为解压目录（如 `D:\SoftWare\Maven\apache-maven-3.8.6`）。
+
+   编辑 `Path`，新增 `%MAVEN_HOME%\bin`
+
+   ```shell
+   # 校验环境变量是否配置好
+   mvn -v
+   ```
+
+3. 在`/conf/settings.xml`下修改，仓库存储地址，阿里云镜像等3处
 
    55 行左右，添加以下内容
 
@@ -66,11 +77,11 @@
    </profile>
    ```
 
-3. 改变 `idea` 的 `Maven` 配置，配置方式与步骤2一样
+4. 改变 `idea` 的 `Maven` 配置，配置方式与步骤2一样
 
    `D:\Software\JetBrains\IntelliJ IDEA 2021.1.3\plugins\maven\lib\maven3\conf\settings.xml`
 
-4. 改动一下 `idea` 的默认 `maven` 设置
+5. 改动一下 `idea` 的默认 `maven` 设置
 
    `File` -> `New Projects Setup` -> `Settings for New Projects...`
 
