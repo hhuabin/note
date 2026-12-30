@@ -569,9 +569,9 @@ mvn clean install
 
 2.  构建周期：`compile`、`test`、`package`、`install / deploy`
 
-    触发周期后的命令，会自动触发周期前的命令
+    同一生命周期内，执行后面的命令会自动触发前面的命令
 
-    如 `mvn install` = `mvn clean compile test package install`
+    例如 `mvn install` = `mvn compile test package install`
 
     所以一般我们都是结合构建周期执行 `mvn clean package` 、`mvn clean install` 这类即可
 
